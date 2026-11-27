@@ -1,4 +1,4 @@
-# Course RAG Assistant
+# RAG Assistant
 
 A retrieval-augmented question-answering app that answers questions about 12 AI course lab documents and lists the sections it used.
 
