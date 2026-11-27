@@ -22,6 +22,6 @@ class AssistantAPIClient:
             return response.json()
         except requests.RequestException as exc:
             raise AssistantAPIError(
-                "The cloud assistant is temporarily unavailable. Please try again in a moment."
+                "The assistant is temporarily unavailable. Please try again in a moment."
             ) from exc
 

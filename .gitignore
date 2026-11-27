@@ -11,3 +11,6 @@ __pycache__/
 data/raw_notebooks/
 playwright-report/
 test-results/
+data/vector_store/
+.logs/
+.cache/

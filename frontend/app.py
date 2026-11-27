@@ -25,7 +25,7 @@ st.caption("A grounded RAG assistant for Python, Computer Vision, NLP, YOLO, and
 with st.expander("How this assistant works"):
     st.write(
         "Your question is matched against course material stored in Chroma. "
-        "Only the retrieved sections are sent to a cloud-hosted Ollama model, "
+        "Only the retrieved sections are sent to an Ollama model, "
         "and the answer includes the source sections used."
     )
 
