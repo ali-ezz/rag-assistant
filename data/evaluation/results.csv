@@ -1,103 +1,77 @@
 question,retrieved_source,answer,retrieval_correct,citation_grounded
-What are inheritance and polymorphism in Python OOP?,LAB-01-OOP,"Inheritance and polymorphism are fundamental concepts in Object-Oriented Programming (OOP) in Python.
+What are inheritance and polymorphism in Python OOP?,LAB-01-OOP,"Inheritance and polymorphism are key concepts in Python Object-Oriented Programming (OOP).
 
-Inheritance allows a class to inherit properties and methods from another class. This enables code reuse and allows for the creation of a new class that is a specialized version of an existing class. The subclass (child class) inherits all the attributes and methods of the superclass (parent class) and can also add new methods or override existing ones.
+Inheritance allows a class to inherit properties and methods from another class. This promotes code reuse and allows for the creation of specialized classes based on existing classes. In Python, you can define a subclass that inherits from a superclass using the `class` keyword followed by the subclass name, the `super()` function, and the superclass name.
 
-Polymorphism, on the other hand, refers to the ability of objects to take on many forms. In Python, polymorphism is achieved through method overriding and method overloading. Method overriding allows a subclass to provide a specific implementation of a method that is already defined in its superclass. Method overloading allows a class to have multiple methods with the same name but different parameters, which can be called based on the arguments passed.
+Polymorphism, on the other hand, refers to the ability of objects to take on many forms. In Python, polymorphism is achieved through method overriding, where a subclass can provide a specific implementation of a method that is already defined in its superclass. This allows for more flexible and adaptable code, as different objects can perform the same method in different ways.
 
-Both inheritance and polymorphism are crucial for building scalable, maintainable, and extensible software systems in Python.
+Both inheritance and polymorphism are fundamental principles in Python OOP, enabling the creation of modular, reusable, and extensible code.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
-How does a Python generator differ from a normal function?,LAB-12-Transformers,"A Python generator differs from a normal function in several key ways:
-
-1. **Return Type**: A generator function returns an iterator, which is an object that can be iterated over. It yields values one at a time, rather than returning them all at once.
-
-2. **Memory Efficiency**: Generators are memory-efficient because they generate values on-the-fly, rather than storing them in memory. This is particularly useful for large datasets.
-
-3. **Syntax**: Generators use the `yield` keyword instead of `return`. This allows them to pause their execution and resume it later, making them useful for complex computations that can be broken down into smaller, manageable steps.
-
-4. **Use Case**: Generators are often used for tasks that require processing large datasets or performing expensive computations. They can be used to generate values on-the-fly without storing them in memory.
-
-5. **Syntax**: Generators can be defined using the `def` keyword, similar to normal functions, but they are often used with the `yield` keyword to produce values.
-
-6. **Iteration**: Generators can be iter
+How does a Python generator differ from a normal function?,LAB-12-Transformers,"A Python generator differs from a normal function in that it is designed to produce a sequence of values on-the-fly, rather than computing them all at once. When a generator function is called, it returns an iterator object that can be iterated over, yielding each value in the sequence. This allows for more memory-efficient processing of large datasets or sequences, as only one value is computed at a time, and the rest can be computed on-the-fly as needed. Generators also support the `yield` keyword, which allows the function to pause execution and save the state of the function's variables, enabling the function to be resumed from where it left off.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
 What steps does Canny edge detection use?,LAB-05-Object-Detection,"Canny edge detection uses the following steps:
 
-1. **Gaussian Blur**: The input image is first blurred using a Gaussian filter to reduce noise and smooth the image.
-2. **Sobel Gradients**: The blurred image is then transformed into its gradient components using the Sobel operator, which calculates the gradient magnitude and direction.
-3. **Non-Maximum Suppression**: The gradient magnitude is thresholded to identify strong edges, and the non-maximum suppression step is applied to thin out the edges, keeping only the strongest edges in each direction.
-4. **Hysteresis Thresholding**: A second threshold is applied to the edges identified in the previous step. Edges that are strong enough to be kept outright are retained, while edges that are weak but connected to strong edges are also kept. This step helps in removing false positives and preserving the edges that are likely to be part of the edges in the image.
+1. **Gaussian Blur**: The input image is first blurred using a Gaussian kernel to reduce noise and smooth the image.
+2. **Sobel Gradients**: The blurred image is then transformed into its gradient components using the Sobel operator, which computes the horizontal and vertical gradients.
+3. **Non-Maximum Suppression**: The gradient magnitude and direction are combined to identify edges. Edges are then classified as strong, weak, or non-edge based on a threshold.
+4. **Hysteresis Thresholding**: The strong edges are further refined using a double threshold: edges that exceed the strong threshold are kept, and edges that do not exceed the weak threshold but are connected to strong edges are also kept. This step helps in removing false positives and preserving edges that are part of larger structures.
 
-These steps collectively help in identifying and extracting the edges in an image, making it easier to detect edges and boundaries in the image.
+These steps collectively help in identifying and isolating edges in an image, making the Canny algorithm effective for edge detection tasks.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
-Why do residual connections help a ResNet train?,LAB-03-Computer-Vision,"Residual connections help a ResNet train by stabilizing the gradient flow through the network. By adding a skip connection that passes the input through unchanged, residual connections allow gradients to flow directly back to earlier layers, bypassing the problem of vanishing gradients that can occur in deeper networks. This helps prevent the gradients from becoming too small or too large, which can hinder the training process.
+Why do residual connections help a ResNet train?,LAB-03-Computer-Vision,"Residual connections help a ResNet train by stabilizing the gradients and allowing them to flow directly backward through many layers, sidestepping the vanishing gradient problem. This is achieved through the identity shortcut in the residual block, which allows gradients to pass through unchanged, thus preserving the signal and preventing the gradients from becoming too small or exploding. This mechanism helps in training deeper networks by mitigating the issues of vanishing and exploding gradients, making it easier to train deeper architectures.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
 How does Non-Max Suppression remove duplicate detections?,LAB-05-Object-Detection,"Non-Max Suppression (NMS) removes duplicate detections by ensuring that only the most confident and accurate box remains after filtering out boxes that overlap heavily with each other. Specifically:
 
-1. **Drop any box with confidence below a threshold (e.g., `score < 0.6`).**
-2. **Pick the highest-scoring remaining box, keep it, output it.**
-3. **Drop every other remaining box that overlaps it heavily (IoU ≥ some threshold, e.g., 0.5).**
-4. **Repeat steps 2–3 until no boxes remain.**
+1. **Drop any box with confidence below a threshold (e.g., `score < 0.6`).** This removes boxes that are not sufficiently confident.
 
-This process ensures that only the most promising detections are kept, effectively cleaning up false positives and ensuring that each detected object is unique and accurate. The threshold values (e.g., 0.6 for score and 0.5 for IoU) are chosen to balance the trade-off between precision and recall, ensuring that the final set of detections is as accurate as possible while minimizing false positives.
+2. **Pick the highest-scoring remaining box, keep it, output it.** This ensures that the most promising detection is retained.
+
+3. **Drop every other remaining box that overlaps it heavily (IoU ≥ some threshold, e.g., 0.5).** This removes boxes that overlap significantly with the previously selected box, ensuring that only the most accurate detections are kept.
+
+By iteratively applying these steps, NMS ensures that only the most accurate and confident detections remain, effectively cleaning up duplicate detections. This process is crucial for improving the accuracy and efficiency of object detection models.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
 What are the main stages of the YOLO mini-project?,LAB-06-YOLO,"The main stages of the YOLO mini-project are:
 
-1. **Preparation**: Setting up the environment, installing necessary libraries, and downloading the pretrained YOLO model.
-2. **Fine-tuning**: Training the model on a dataset with specific classes, replacing the original detection head with a new one that matches the new classes.
-3. **Inference**: Running the fine-tuned model on new images to test its performance on the updated dataset.
-4. **Evaluation**: Assessing the model's accuracy and performance metrics, such as precision, recall, and detection rate.
+1. **Setup**: The project begins with setting up the environment, including installing necessary libraries and dependencies.
+2. **Fine-tuning**: This stage involves fine-tuning the pre-trained YOLO model on a dataset with specific classes. The model is trained on a dataset with 2 new classes, replacing the original 80 classes.
+3. **Inference**: After fine-tuning, the model is tested on a generic image to evaluate its performance. The model's final detection head is replaced with a new one that outputs 2 classes instead of 80, leading to a loss of logits for the original 80 COCO classes.
+4. **Evaluation**: The performance of the fine-tuned model is evaluated to ensure it meets the desired accuracy and performance on the new classes.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
-Why is the pretrained base model frozen before fine-tuning?,LAB-07-Transfer-Learning,"The pretrained base model is frozen before fine-tuning to prevent the loss of learning from the ImageNet dataset during the initial training phase. This ensures that the model retains the benefits of the extensive pretraining, which includes the features learned from the ImageNet dataset. By freezing the base model, the fine-tuning process can focus on adapting the model to the specific task at hand, without the risk of losing the learned knowledge from ImageNet.
+Why is the pretrained base model frozen before fine-tuning?,LAB-07-Transfer-Learning,"The pretrained base model is frozen before fine-tuning to prevent the loss of learning from the ImageNet dataset during the initial training phase. This ensures that the base model retains the benefits of the extensive pretraining on ImageNet, which includes features like edges, textures, and shapes that are useful for generic image understanding. By freezing the base model, we maintain these features and focus the fine-tuning process on the specific classes and data relevant to the task at hand. This approach helps in optimizing the model's performance on the new task without losing the knowledge gained from the pretraining.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
-What is the difference between stemming and lemmatization?,LAB-08-NLP-Preprocessing,"Stemming and lemmatization are both text-normalization techniques used before feature extraction, but they differ in their approach and outcome:
+What is the difference between stemming and lemmatization?,LAB-08-NLP-Preprocessing,"Stemming and lemmatization are both text-normalization techniques used before feature extraction, but they differ in their approach and outcome.
 
-1. **Stemming**:
-   - **Definition**: Stemming applies heuristic rules to remove word endings and can produce a root that is not a dictionary word.
-   - **Process**: It reduces words to their base or prefix form, often losing some information about the original word.
-   - **Outcome**: The resulting words are often shorter and more compact, but they may not be valid dictionary words.
-   - **Use Case**: Stemming is faster and computationally less intensive compared to lemmatization, making it suitable for large datasets or when computational resources are limited.
+Stemming:
+- **Heuristic rule-based process**: Stemming applies heuristic rules to remove word endings, such as 'ing', 'ly', or 'es', to produce a root form that is not a dictionary word.
+- **Not a dictionary word**: The resulting root form is not necessarily a dictionary word, which means it may not be a valid lemma.
+- **Faster processing**: Stemming is generally faster than lemmatization because it does not require knowledge of the vocabulary or grammatical information.
+- **Linguistic simplicity**: Stemming is linguistically simpler and faster, making it suitable for applications where speed is a priority.
 
-2. **Lemmatization**:
-   - **Definition**: Lemmatization uses vocabulary and grammatical information to return a valid base form or lemma.
-   - **Process**: It identifies the root form of a word, considering its grammatical category (noun, verb, adjective, etc.) and context.
-   - **Outcome**: The resulting words are always valid dictionary
-
-Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
-How are POS tagging and named entity recognition different?,LAB-09-Sentiment-POS-NER,"POS tagging and named entity recognition are distinct NLP tasks that serve different purposes. 
-
-1. **POS Tagging**:
-   - Assigns a grammatical category such as noun, verb, or adjective to each token in a sentence.
-   - Focuses on the syntactic role of words in a sentence.
-   - Common applications include improving search engine results, improving translation quality, and enhancing text classification.
-
-2. **Named Entity Recognition (NER)**:
-   - Identifies and labels real-world entities such as PERSON, ORGANIZATION, and LOCATION.
-   - Recognizes entities based on their presence in the text rather than their grammatical function.
-   - Common applications include improving search engine results, enhancing text classification, and improving information retrieval.
-
-While both tasks are part of natural language processing (NLP), they address different aspects of text analysis. POS tagging focuses on the grammatical structure of words, whereas NER identifies and categorizes named entities.
+Lemmatisation:
+- **Vocabulary and grammatical information**: Lemmatization uses knowledge of vocabulary and grammatical information to return a valid base form or lemma.
+- **Valid base form**: The resulting lemma is a valid base form or lemma, which means it is a dictionary word.
+- **L
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
-How do LDA and LSA differ in topic modeling?,LAB-10-Topic-Modeling,"LDA (Latent Dirichlet Allocation) and LSA (Latent Semantic Analysis) are both unsupervised topic modeling techniques, but they differ in their approach and application:
+How are POS tagging and named entity recognition different?,LAB-09-Sentiment-POS-NER,"POS tagging and named entity recognition are related but distinct NLP tasks. POS tagging assigns grammatical categories to words, such as noun, verb, adjective, etc., while NER identifies and labels real-world entities like persons, organizations, and locations. POS focuses on the grammatical function of words, whereas NER deals with identifying and categorizing named entities.
 
-1. **Modeling Approach:**
-   - **LSA** is a probabilistic model that decomposes a matrix of documents into a set of latent topics. It assumes that documents are composed of a mixture of topics, and each document is represented as a vector of topic weights.
-   - **LDA** is a generative probabilistic model that assumes documents are mixtures of topics, and each topic is a distribution over words. It models the probability of a document being composed of a specific topic distribution.
+Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
+How do LDA and LSA differ in topic modeling?,LAB-10-Topic-Modeling,"LDA and LSA differ in several key aspects:
 
-2. **Topic Distribution:**
-   - **LSA** focuses on the distribution of words within documents, treating documents as vectors of word frequencies.
-   - **LDA** focuses on the distribution of topics within documents, treating documents as mixtures of topic distributions.
+1. **Topic Model Type:**
+   - **LDA (Latent Dirichlet Allocation):** LDA is a probabilistic topic model that assumes that documents are composed of a mixture of topics, and each topic is a distribution over words. It is used to discover the underlying topics in a collection of documents.
+   - **LSA (Latent Semantic Analysis):** LSA is a technique that converts a set of documents into a matrix of word frequencies, then performs singular value decomposition (SVD) on this matrix to find the latent topics. It is used to find the latent topics in a collection of documents.
 
-3. **Topic Modeling:**
-   - **LSA** is more straightforward and computationally efficient, as it models documents
+2. **Topic Discovery:**
+   - **LDA:** LDA discovers the topics by maximizing the probability of the observed document-word matrix. It does this by estimating the topic distribution for each document and the word distribution for each topic.
+   - **LSA:** LSA discovers the topics by finding the most significant latent factors in the word-document matrix. It does this by performing SVD on the matrix
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
 Which preprocessing steps were used for Arabic text?,LAB-11-Arabic-NLP,"The preprocessing steps used for Arabic text in this context include:
@@ -109,9 +83,9 @@ Which preprocessing steps were used for Arabic text?,LAB-11-Arabic-NLP,"The prep
 5. Removing Arabic stopwords.
 6. Dropping tokens with a length less than or equal to 1.
 
-These steps were applied to the `Processed Text` column in the `summarizdataset.csv` file, resulting in a text that is processed and ready for further analysis.
+These steps were applied to the `Processed Text` column in the `summarizdataset.csv` file, resulting in a text that is processed to the same idea as the original text.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
-Why do Transformers require positional encoding?,LAB-12-Transformers,"Transformers require positional encoding to inject information about the position of tokens in the sequence. This is because the attention mechanism in Transformers is position-agnostic, meaning it does not inherently consider the order of tokens in the sequence. Positional encoding serves as a form of positional information that allows the model to understand the context of each token based on its position in the sequence. This is crucial for Transformers to effectively capture the dependencies between tokens and to learn meaningful representations from the input sequence.
+Why do Transformers require positional encoding?,LAB-12-Transformers,"Transformers require positional encoding because the attention mechanism in the model is position-agnostic. This means that the model does not inherently know the order of tokens in the sequence, and it cannot attend to different parts of the sequence based on their positions. Positional encoding injects this positional information into the input sequence, allowing the model to understand the context of each token in relation to its position within the sequence. This is crucial for the Transformer's ability to effectively process and understand the order and relationships between tokens in the input sequence.
 
 Retrieved evidence: [Source 1], [Source 2], [Source 3], [Source 4]",True,True
