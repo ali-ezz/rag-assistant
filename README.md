@@ -124,7 +124,8 @@ The three top-1 misses are the questions on Python generators, Canny edge detect
 
 - Checked by CI: the API tests, the index build and a full notebook run with the real model.
 - The retrieval numbers above were counted from the committed results file.
-- Not verified: whether the generated answers are factually correct or supported by their sources (no grading was done), the Docker Compose setup after the index moved into the image build, and the Codespaces setup.
+- The backend Docker image was built locally, including the index step (264 chunks).
+- Not verified: whether the generated answers are factually correct or supported by their sources (no grading was done), a full run of the Docker Compose stack, and the Codespaces setup.
 
 ## Limitations
 
